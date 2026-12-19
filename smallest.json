@@ -1,0 +1,91 @@
+{
+ "claim": "This AI is 3 numbers: jump if 18*speed - 31*dx - 4 > 0, never ducks. dx = px from the dino's front to the next obstacle / 100; speed = px per frame / 4.",
+ "arch": "lin",
+ "inputs": [
+  "dx",
+  "speed"
+ ],
+ "sizes": [
+  2,
+  2
+ ],
+ "theta": [
+  -31.0,
+  0.0,
+  18.0,
+  0.0,
+  -4.0,
+  0.0
+ ],
+ "layout": "theta = W (inputs x [jump, duck], row-major) then b [jump, duck]; zeros are absent connections",
+ "numbers": {
+  "w_dx": -31.0,
+  "w_speed": 18.0,
+  "b": -4.0
+ },
+ "format": "6-bit signed integers, no scale (the policy only reads the sign of the jump output): 18 bits, 3 bytes",
+ "same_rule_in_pixels": "jump when the next obstacle is closer than 14.5161 * speed - 12.9032 px",
+ "float32_origin": {
+  "theta": [
+   -0.8539128445701148,
+   0.0,
+   0.5067410324214715,
+   0.0,
+   -0.1185174246201638,
+   0.0
+  ],
+  "numbers": {
+   "w_dx": -0.8539128445701148,
+   "w_speed": 0.5067410324214715,
+   "b": -0.1185174246201638
+  },
+  "same_rule_in_pixels": "jump when the next obstacle is closer than 14.8359 * speed - 13.8793 px (speed in px/frame)",
+  "trainer": "CMA-ES, respawn fitness, population 48, jump-only linear policy on dx and speed (runs/direct/lin_dx-speed_s0_j_dx-speed.log)"
+ },
+ "float32_results": {
+  "selection": [
+   {
+    "stage": "select",
+    "cand": "runs/direct/lin_dx-speed_s0_j_dx-speed.json",
+    "key": "9cb873828c52",
+    "n": 1000,
+    "perfect": 1000,
+    "deaths": 0,
+    "min_frames": 43168,
+    "mean_frames": 43168.0,
+    "time": "2026-11-13 23:06"
+   }
+  ],
+  "test": [
+   {
+    "stage": "test",
+    "cand": "runs/direct/lin_dx-speed_s0_j_dx-speed.json",
+    "key": "9cb873828c52",
+    "n": 100,
+    "perfect": 100,
+    "deaths": 0,
+    "min_frames": 43168,
+    "mean_frames": 43168.0,
+    "time": "2026-11-13 23:22"
+   }
+  ],
+  "stress": [
+   {
+    "stage": "stress",
+    "cand": "runs/direct/lin_dx-speed_s0_j_dx-speed.json",
+    "key": "9cb873828c52",
+    "seeds": [
+     300000,
+     309999
+    ],
+    "n": 10000,
+    "perfect": 10000,
+    "deaths": 0,
+    "min_frames": 43168,
+    "mean_frames": 43168.0,
+    "time": "2026-11-13 23:28"
+   }
+  ]
+ },
+ "integer": true
+}

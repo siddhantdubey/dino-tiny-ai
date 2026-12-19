@@ -1,0 +1,6 @@
+numpy
+numba
+cma
+pillow
+matplotlib
+jupyter

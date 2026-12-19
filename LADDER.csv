@@ -1,0 +1,22 @@
+policy,inputs,params,nonzero_numbers,bytes_float32,bytes_int8,int8_identical,lowest_identical_bits,bytes_lowest_identical,lowest_bits_winning_200_train,train_check,selection_perfect_of_1000,test_perfect_of_100,stress_crashes,stress_n,passes,trainer,source
+"linear, 2 numbers (dx, speed, no bias)",dx+speed,6,2,8,2,False,10,3,,367/500,713,not tested (failed selection gate),2575,10000,no,cma-es direct,runs/direct/lin_dx-speed_s0_j_dx-speed_nobias.json
+"linear, dx + bias only",dx,4,2,8,2,False,8,2,,0/500,0,not tested (failed selection gate),,,no,cma-es direct,runs/direct/lin_dx_s0_j_dx.json
+"linear, 3 numbers (dx, speed, bias) = WINNER",dx+speed,6,3,12,3,False,15,6,6,500/500,1000,100,0,30000,yes,cma-es direct,runs/direct/lin_dx-speed_s0_j_dx-speed.json
+"linear, 3 numbers, int8",dx+speed,6,3,12,3,,8,,,500/500,1000,100,0,10000,yes,rounded,results/lin3_int8.json
+"linear, 3 numbers, 6-bit",dx+speed,6,3,12,3,,6,,,500/500,1000,100,0,30000,yes,rounded,results/lin3_int6.json
+"linear, 3 numbers, 5-bit",dx+speed,6,3,12,3,,5,,,500/500,934,not tested (failed selection gate),,,no,rounded,results/lin3_int5.json
+"linear, 3 numbers, 4-bit",dx+speed,6,3,12,3,,4,,,500/500,987,not tested (failed selection gate),,,no,rounded,results/lin3_int4.json
+"linear, 3 numbers (replicate run)",dx+speed,6,3,12,3,False,14,6,5,500/500,1000,100,0,10000,yes,cma-es direct,runs/direct/lin_dx-speed_s1_j_dx-speed.json
+"linear, dx+w+speed+bias",dx+w+speed,8,4,16,4,False,16,8,5,500/500,1000,100,0,10000,yes,cma-es direct,runs/direct/lin_dx-w-speed_s0_j_dx-w-speed.json
+"linear, dx+elev+speed+bias",dx+elev+speed,8,4,16,4,False,13,7,4,500/500,1000,100,,,yes,cma-es direct,runs/direct/lin_dx-elev-speed_s0_j_dx-elev-speed.json
+"linear, dx+w+elev+speed+bias",dx+w+elev+speed,10,5,20,5,False,,,5,500/500,1000,100,,,yes,cma-es direct,runs/direct/lin_dx-w-elev-speed_s0_j_dx-w-elev-speed.json
+"linear, 16 slots, all 7 inputs",dx+w+h+elev+speed+y+vy,16,16,64,16,False,,,5,500/500,1000,100,0,10000,yes,cma-es,runs/lin_dx-w-h-elev-speed-y-vy_s0_p64.json
+"linear, pruned 16 -> 5",dx+w+h+elev+speed+y+vy,16,5,20,5,False,16,10,5,500/500,1000,100,0,10000,yes,cma-es + pruning,results/prune_lin_p64/step_11_nz5.json
+"1x4, all 7 inputs",dx+w+h+elev+speed+y+vy,42,42,168,46,False,,,6,500/500,1000,100,0,10000,yes,cma-es,runs/1x4_dx-w-h-elev-speed-y-vy_s0_p32.json
+"1x4, pruned 42 -> 20",dx+w+h+elev+speed+y+vy,42,20,80,24,False,16,44,6,500/500,1000,100,0,10000,yes,cma-es + pruning,results/prune_1x4_p32/step_22_nz20.json
+"1x2, all 7 inputs",dx+w+h+elev+speed+y+vy,22,22,88,26,False,16,48,6,500/500,1000,100,0,10000,yes,cma-es,runs/1x2_dx-w-h-elev-speed-y-vy_s0_big.json
+"2x8, all 7 inputs",dx+w+h+elev+speed+y+vy,154,154,616,162,False,,,6,500/500,1000,100,0,10000,yes,cma-es,runs/2x8_dx-w-h-elev-speed-y-vy_s0_big.json
+"2x32, all 7 inputs",dx+w+h+elev+speed+y+vy,1378,1378,5512,1386,False,,,5,500/500,1000,100,,,yes,cma-es,runs/2x32_dx-w-h-elev-speed-y-vy_s0_big2.json
+hand rule 1: jump if dx < k*speed (brief's rule) {'k': 11.0},"dx,speed",1,1,,,,,,,,713,not tested (failed selection gate),2575,10000,no,"hand-written, constants tuned on train seeds 0-999",handrules.py
+"hand rule 2: jump if dx < k*speed - c {'k': 20.5, 'c': 35.0}","dx,speed",2,2,,,,,,,,1000,100,0,10000,yes,"hand-written, constants tuned on train seeds 0-999",handrules.py
+"hand rule 3: elevation-aware (ignore high flyers, duck mid, jump rest when dx < k*speed) {'k': 8.25}","dx,speed,elev",1,1,,,,,,,,1000,100,0,10000,yes,"hand-written, constants tuned on train seeds 0-999",handrules.py
